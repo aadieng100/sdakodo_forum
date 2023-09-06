@@ -1,0 +1,131 @@
+{{template "layout" .}}
+{{ define "content"}}
+    <main class="main-home">
+        {{ if .IsAuth}}
+            <section class="sc-user-info">
+                <div class="profil">
+                    <div class="profil-photo"> <img src="/static/img/Transhumans Astro.png" alt=""></div>
+                    <p class="user-name">Le peul froussard</p>
+                    <div class="dcn-btn">
+                        <a href="">Disconnet</a href="">
+                    </div>
+                </div>
+                <div class="user-ac">
+                    <div style="background-color: blue;"> <a class="menu-a" id="show-modal"type="submit">New Post</a></div>
+
+                    <div>Liked post</div>
+                    <div>Navigation history</div>
+                </div>
+                <div class="modal" id="modal-f">
+                    <div>
+                        <div class="modal-header">
+                            <p class="tilte-modal">
+                                New Post
+                            </p>
+                            <a  class="btn-close" id="close_modal" data-modal-hide="defaultModal">
+                                <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="modal-form">
+                            <form action="/" method="POST" class="form-modal">
+                                <div class="input-form-m">
+                                    <p>
+                                        <label for="title-form">Title</label>
+                                    </p>
+                                    <input type="text" name="title" placeholder="title" id="title-form">
+                                </div>
+                                <div class="input-form-m">
+                                    <p>
+                                        <label for="content-form">Content</label>
+                                    </p>
+                                    <textarea name="content" id="content-form" cols="30" rows="10"></textarea>
+                                </div>
+                                <input class="post-submit" type="submit" value="Post" class="cursor">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        {{ end}}
+        <section class="sc-post">
+            <div class="filter">
+                <div class="filter-btn">
+                    <div><img class="icone" src="/static/img/icones/clock.svg" alt=""></div>
+                    <div>Created</div>
+                </div>
+                <div class="filter-btn">
+                    <div><img class="icone" src="/static/img/icones/arrow-up-right.svg" alt=""></div>
+                    <div>Most liked</div>
+                </div>
+                <div class="filter-btn">
+                    <div><img class="icone" src="/static/img/icones/check-circle.svg" alt=""></div>
+                    <div> Categories</div>
+                </div>
+            </div>
+         
+            <div class="posts">
+                {{ range .Datas}}
+                    <div class="post-teaser">
+                        <div class="head">
+                            <div class="ctn">
+                                <div class="img">
+                                    <img src="//ui-avatars.com/api/?name={{.OneUser.Username}}&size=90&rounded=true&color=fff&background=random" alt="">
+                                </div>
+                                <div class="nm-tm">
+                                    <p>{{.OneUser.Username}}</p>
+                                    <p class="cm-time">{{ .OnePost.Date.Format "2006 Jan 02"}} ago</p>
+                                </div>
+                            </div>
+                            <div class="feather">
+                                <img src="/static/img/icones/feather_more-vertical.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="text-area">
+                            <a href="/post/{{.OnePost.ID}}" class="cmt-title">
+                                {{ if gt (len .OnePost.Title) 50}}
+                                {{slice .OnePost.Title 0 47}}...
+                                {{else}}
+                                    {{ .OnePost.Title }}
+                                {{end}}
+                            </a>
+                            <p class="cmt">
+
+                                {{ if gt (len .OnePost.Content) 300}}
+                                    {{slice .OnePost.Content 0 297}}...
+                                {{else}}
+                                    {{ .OnePost.Content }}
+                                {{end}}
+                                
+                            </p>
+                        </div>
+                        <div class="submenu">
+                            <div class="sb-tags">
+                                <div class="sb-tags-l like">
+                                    <div><img src="/static/img/icones/Heart.svg" alt=""></div>
+                                    <div>{{.Nbrlike}}</div>
+                                </div>
+                                <div class="sb-tags-l">
+                                    <div><img src="" alt="">{{.NbrDislike}}</div>
+                                    <div>Dislike</div>
+                                </div>
+                                <div class="sb-tags-l">
+                                    <div><img src="/static/img/icones/Chat.svg" alt=""></div>
+                                    <div>Comment</div>
+                                </div>
+                            </div>
+                            <div class="activity">
+                                <div><img src="/static/img/icones/message-square.svg" alt=""></div>
+                                <div>{{.NbrComments}}</div>
+                            </div>
+                        </div>
+                    </div>
+                {{end}}
+            </div>
+        </section>
+    </main>
+{{ end }}
+
+

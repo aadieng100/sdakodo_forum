@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styleerror.css">
+  <title>Error</title>
+</head>
+<body>
+  <div class="contain">
+   <p class="codeError">
+    404
+   </p>
+   <p class="Description">
+    PAGE NOT FOUND
+   </p>
+    <button><a href="#">Go Home</a></button>
+  </div>
+</body>
+</html>
+
+<!-- {{template "layout"}}
+{{define "content"}}
+<section class="message">
+    <h1 id="msg">Oops!</h1>
+    <h2>Error {{ .ErrorNumber}} - {{ .ErrorData}}</h2>
+    <p>{{ .ErrorDescription}}</p>
+    <br>
+    <a href="/">
+        <div class="wrap">
+          <button class="button">Go Home</button>
+        </div>
+    </a>
+</section>
+{{end}} -->

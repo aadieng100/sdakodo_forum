@@ -1,0 +1,54 @@
+{{template "layout" .}}
+{{ define "content"}}
+<main>
+    <div class="main-content">
+        Communnicate <br>
+        share and enjoy <br>
+    </div>
+    <div class="main-content-subscribe">
+        <a class="subscribe" class="subscribe" href="">Subscribe</a>
+    </div>
+    <div class="contents">
+        <div class="form-f">
+            <div class="form-ff">
+                <div class="title-form">
+                    <p class="title-form">Register</p>
+                </div>
+                <p class="error-message"> {{ .Error }}</p>
+                <form class="connection-form" action="/register" method="post">
+                    <div class="input-form">
+                        <input type="text" name="firthname" placeholder="firthname" value="{{ .User.FirthName}}" id="">
+                    </div>
+
+                    <div class="input-form">
+                        <input type="text" name="lastname" placeholder="lastname"  value="{{ .User.LastName}}" id="">
+                    </div>
+
+                    <div class="input-form">
+                        <input type="text" name="username" placeholder="username"  value="{{ .User.Username}}" id="">
+                    </div>
+
+                    <div class="input-form">
+                        <input type="email" name="email" placeholder="email"  value="{{ .User.Email}}" id="">
+                    </div>
+
+                    <div class="input-form">
+                        <input type="password" name="password" placeholder="password"  id="">
+                    </div>
+
+                    <div class="input-form">
+                        <input type="password" name="repeatpassword" placeholder="repeat password">
+                    </div>
+
+                    <button class="submit-btn" type="submit">envoyer</button>
+                </form>
+            </div>
+        </div>
+        <div class="rigth-des">
+            <div class="rigth-content">
+                Join us <br> share <br>enjoy
+            </div>
+        </div>
+    </div>
+</main>
+{{end}}

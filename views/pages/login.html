@@ -1,0 +1,67 @@
+{{template "layout" .}}
+{{ define "content"}}
+    <main>
+        <div class="main-content">
+            Communnicate <br>
+            share and enjoy <br>
+        </div>
+        <div class="main-content-subscribe">
+            <a class="subscribe" class="subscribe" href="">Subscribe</a>
+        </div>
+        <div class="contents">
+            <div class="form-f">
+                <div class="form-ff">
+                    <div class="title-form">
+                        <p class="title-form">Connexion</p>
+                    </div>
+                    <p class="error-message"> {{ . }}</p>
+                    <form class="connection-form" action="/login" method="post">
+                       <div class="input-form">
+                           <input type="text" name="email" placeholder="username or email" id="">
+                       </div>
+                       <div class="input-form">                    
+                           <input type="password" name="password" placeholder="password" id="">
+                       </div>                        
+                        <button class="submit-btn" type="submit">envoyer</button>
+                    </form>
+                </div>
+            </div>
+            <div class="rigth-des">
+                <div class="rigth-content">
+                    Join us <br> share <br>enjoy
+                </div>
+            </div>
+        </div>
+        <div class="modal" id="modal-f">
+            <div>
+                <div class="modal-header">
+                    <p class="tilte-modal">
+                        New Post
+                    </p>
+                    <a  class="btn-close" id="close_modal" data-modal-hide="defaultModal">
+                        <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="modal-form">
+                    <form action="" method="post" class="form-modal">
+                        <div class="input-form-m">
+                            <p>
+                                <label for="title-form">Title</label>
+                            </p>
+                            <input type="text" name="title" placeholder="title" id="title-form">
+                        </div>
+                        <div class="input-form-m">
+                            <p>
+                                <label for="content-form">Content</label>
+                            </p>
+                            <textarea name="content" id="content-form" cols="30" rows="10"></textarea>
+                        </div>
+                        <a class="post-submit" type="submit">Connexion</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+{{ end}}

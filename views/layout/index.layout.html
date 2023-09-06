@@ -1,0 +1,44 @@
+{{ define "layout"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <title>Login</title>
+</head>
+<body>
+    
+    <header>
+        <div class="main-header">
+            <div class="logo" >
+                <a href="/">     
+                    <img src="/static/img/LOGO.png"  alt="bg-image">
+                </a>
+            </div>
+           
+            <div class="links">
+                <a href="/register" class="sbcr">Register</a>
+                <a href="/login" class="join">Join us</a>
+            </div>
+        </div>
+    </header>
+    {{template "content" .}}
+</body>
+<h1>body</h1>
+<footer>
+    <div class="footer">
+        <div class="logo">
+            <img src="/static/img/LOGO.png" alt="bg-image">
+        </div>
+        <div class="copyrigth">
+            <span class="footer-title">
+            justice league
+        </span>   
+        All rigth reserved .2023
+        </div>
+    </div>
+</footer>
+<script src="/static/js/script.js"></script>
+</html>
+{{ end }}
