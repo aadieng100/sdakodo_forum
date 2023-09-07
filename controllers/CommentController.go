@@ -9,34 +9,29 @@ import (
 )
 
 func Commenteeds(w http.ResponseWriter, r *http.Request) {
-	Data := struct {
-		Error string
-		User  models.User
-	}{
-		Error: Error,
-		User:  user,
-	}
+	Data := models.Comment{}
 
 	a := r.URL.String()
 	s := strings.Split(a, "/")
+
 	//Id, err := strconv.Atoi(s[len(s)-1])
+
 	if r.URL.Path != "/post/"+s[len(s)-1] {
 
-		helper.ErrorPage(w, 40)
-
+		helper.ErrorPage(w, 404)
 		return
 	}
 
 	if r.Method == "GET" {
 		errt := helper.RenderTemplateWithLoyout(w, "pages/comment", Data)
 		if errt != nil {
-
+			fmt.Println("er")
 			helper.ErrorPage(w, 404)
 			return
 		}
 
 	} else if strings.ToLower(r.Method) == "post" {
-		fmt.Println(r.FormValue("content"), "VALAEUR")
+		fmt.Println(r.FormValue("content"), "VALEUR")
 		erf := r.ParseForm()
 		if erf != nil {
 			return
