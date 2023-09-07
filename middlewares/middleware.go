@@ -26,7 +26,7 @@ func Getmethode(r *http.Request, methode string) bool {
 
 func Log(next http.HandlerFunc) http.HandlerFunc {
 	fn := func(w http.ResponseWriter, r *http.Request) {
-		if helper.Auth(controllers.DB, r) {
+		if is, _ := helper.Auth(controllers.DB, r); is {
 			next.ServeHTTP(w, r)
 		} else {
 			http.Redirect(w, r, "/login", 302)
@@ -37,7 +37,7 @@ func Log(next http.HandlerFunc) http.HandlerFunc {
 
 func IsAuth(next http.HandlerFunc) http.HandlerFunc {
 	fnt := func(w http.ResponseWriter, r *http.Request) {
-		if helper.Auth(controllers.DB, r) {
+		if is, _ := helper.Auth(controllers.DB, r); is {
 			http.Redirect(w, r, "/", 302)
 		} else {
 			next.ServeHTTP(w, r)

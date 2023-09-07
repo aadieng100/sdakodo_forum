@@ -11,17 +11,17 @@ func RenderTemplate(w http.ResponseWriter, s string, Data interface{}) error {
 	if err != nil {
 		return err
 	}
-
+	
 	return page.Execute(w, Data)
 }
 func RenderTemplateWithLoyout(w http.ResponseWriter, s string, Data interface{}) error {
 	w.WriteHeader(200)
-	page, err := template.ParseFiles("views/pages/modal.html", "views/layout/index.layout.html", "views/"+s+".html")
+	page, err := template.ParseFiles("views/layout/index.layout.html","views/" + s + ".html")
 	if err != nil {
 		return err
 	}
-
-	return page.ExecuteTemplate(w, "layout", Data)
+	
+	return page.ExecuteTemplate(w,"layout" ,Data)
 }
 
 func ErrorPage(w http.ResponseWriter, i int) error {
@@ -39,8 +39,7 @@ func ErrorPage(w http.ResponseWriter, i int) error {
 	w.WriteHeader(i)
 	return page.Execute(w, DataError)
 }
-
-// ******************* VERIF IF THE STRING IS AN INT*****************************************************
+//******************* VERIF IF THE STRING IS AN INT*****************************************************
 func IsInt(s string) bool {
 	for _, v := range s {
 		if v < '0' || v > '9' {

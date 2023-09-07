@@ -26,32 +26,34 @@ func (Comments *Comment) RegisterComment(db *sql.DB, w http.ResponseWriter, r *h
 	Reqmail := fmt.Sprintf("SELECT email FROM Session WHERE sessionId='%s'", session_Id.Value)
 	row, err := db.Query(Reqmail)
 	if err != nil {
-		fmt.Println(err, "error")
+		fmt.Println("error1")
 		return
 	}
+
 	for row.Next() {
 		row.Scan(&email)
 	}
 	var user User
 	er := user.GetOneUser(db, email)
 	if er != nil {
-		fmt.Println(err)
+		fmt.Println("error2")
 		return
 	}
 	url := r.URL.String()
 	Id_Post, err0 := strconv.Atoi(strings.Split(url, "/")[len(strings.Split(url, "/"))-1])
 	if err0 != nil {
-		fmt.Println(err, "error")
+		fmt.Println("error3")
 		return
 	}
 	if strings.ToLower(r.Method) == "post" {
 		Comments.Post_id = Id_Post
 		Comments.User_id = user.Id
 		Comments.content = html.EscapeString(r.FormValue("content"))
+		fmt.Println(r.FormValue("content"), "Err")
 		err := Comments.InsertComment(db, Comments.content, Comments.Post_id, Comments.User_id)
 		if err != nil {
 
-			fmt.Println(err, "error")
+			fmt.Println("error4")
 			return
 		}
 	}

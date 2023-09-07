@@ -2,17 +2,19 @@ package controllers
 
 import (
 	"database/sql"
+	"fmt"
 	helper "forum/helpers"
 	"forum/models"
-
 	"net/http"
 	"strconv"
-	"strings"
 )
 
-type UserDatas struct {
+type UserData struct {
 	Datas  interface{}
 	IsAuth bool
+	Cats	[]models.Category
+	Pagin 	models.Metadata
+	User	models.User
 }
 
 var DB *sql.DB
@@ -29,53 +31,43 @@ func Home(w http.ResponseWriter, r *http.Request) {
 		models.ActualPage = 1
 	}
 	pagination := models.Pagination{
-		PageSize: 2,
+		PageSize: 3,
 		Page:     models.ActualPage,
 	}
 	totalRecords := models.GetTotalRecords(DB)
 
 	metadata := models.GetMetadata(totalRecords, pagination.Page, pagination.PageSize)
 
+	
 	if pagination.Page > metadata.LastPage {
 		pagination.Page = metadata.LastPage
 		metadata.CurrentPage = pagination.Page
 	}
 	Posts := models.Post{}
-	errs, datas := Posts.GetAllPost(DB, pagination)
-	UserData := UserDatas{Datas: datas, IsAuth: helper.Auth(DB, r)}
-	if errs != nil {
+	errs, datas := Posts.GetAllPost(DB,pagination)
+	Cat:=models.Category{}
+	Cats,errc:=Cat.GetCategory(DB)
+	var erruser error
+	isAuth, email:=helper.Auth(DB, r)
+	user:=models.User{}
+	if isAuth{
+		erruser=user.GetOneUser(DB,email)
 
+	}
+	if errs != nil || errc!=nil || erruser!=nil{
+		fmt.Println(errs)
 		helper.ErrorPage(w, 500)
 		return
 	}
-	if r.Method == "GET" {
-		errt := helper.RenderTemplateWithLoyout(w, "pages/home", UserData)
-		if errt != nil {
+	
+	UserData := UserData{Datas: datas, IsAuth:isAuth ,Cats: Cats,Pagin: metadata,User: user}
 
-			helper.ErrorPage(w, 404)
-
-			return
-		}
-
-	} else if strings.ToLower(r.Method) == "post" {
-		Posteds(w, r)
-		Posts := models.Post{}
-		errs, datas = Posts.GetAllPost(DB, pagination)
-		UserData := UserDatas{Datas: datas, IsAuth: helper.Auth(DB, r)}
-		if errs != nil {
-
-			helper.ErrorPage(w, 500)
-			return
-		}
-
-		errt := helper.RenderTemplateWithLoyout(w, "pages/home", UserData)
-		if errt != nil {
-
-			helper.ErrorPage(w, 404)
-
-			return
-		}
-
+	errt := helper.RenderTemplate(w, "pages/home", UserData)
+	if errt != nil {
+		fmt.Println("main")
+		helper.ErrorPage(w, 404)
+		fmt.Println(errt)
+		return
 	}
 
 }

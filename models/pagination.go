@@ -14,7 +14,6 @@ type Pagination struct {
 
 type Metadata struct {
 	CurrentPage, PageSize, FirstPage, LastPage, TotalRecords int
-	Posts []Post
 }
 
 func (m Metadata) Iterate(n int) []int {

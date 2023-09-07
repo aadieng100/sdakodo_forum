@@ -1,6 +1,7 @@
 package controllers
 
 import (
+	"fmt"
 	helper "forum/helpers"
 	"forum/models"
 	"html"
@@ -29,7 +30,7 @@ func RegisterUser(w http.ResponseWriter, r *http.Request) {
 		err := helper.RenderTemplateWithLoyout(w, "pages/register", Data)
 		if err != nil {
 			helper.ErrorPage(w, 404)
-
+			fmt.Println(err)
 			return
 		}
 	} else if strings.ToLower(r.Method) == "post" {
@@ -65,13 +66,13 @@ func RegisterUser(w http.ResponseWriter, r *http.Request) {
 					http.Redirect(w, r, "/register", 302)
 					return
 				} else {
-
+					fmt.Println(err)
 					helper.ErrorPage(w, 500)
 					return
 				}
 			}
 			user = models.User{}
-			Error = ""
+			Error=""
 			http.Redirect(w, r, "/login", 302)
 			return
 		}
