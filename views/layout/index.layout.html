@@ -18,13 +18,85 @@
             </div>
            
             <div class="links">
+                {{ if .IsAuth}}
+                <a href="/logout" class="logout">Logout</a>
+                {{ else}}
                 <a href="/register" class="sbcr">Register</a>
                 <a href="/login" class="join">Join us</a>
+                {{end}}
             </div>
         </div>
     </header>
     {{template "content" .}}
 </body>
+
+<!-- Remove 'active' class, this is just to show in Codepen thumbnail -->
+<div class="toast active" id="alert">
+    <div class="toast-content">
+        <img src="/static/img/alert-64.ico" alt="alert" width="34">
+        <div class="message">
+            <span class="text text-1">Alert</span>
+            <span class="text text-2" id="alert-text">veiller vous connecte</span>
+        </div>
+    </div>
+    <i class="fa-solid fa-xmark close"></i>
+
+    <!-- Remove 'active' class, this is just to show in Codepen thumbnail -->
+    <div class="progress active"></div>
+</div>
+
+
+    
+<script src="/static/js/script.js"></script>
+<script>
+   let alertmessage=document.getElementById("alert-text")
+    function Appreciation(post_id,like,dislike) {
+        let Post_id = post_id
+        let Auth={{ .IsAuth }};
+        let user_id={{.User.Id}}
+
+        let likeput="like"+Post_id
+        let dislikiput="dislike"+Post_id
+
+        let likebtn=document.getElementById(likeput)
+        let dislikebtn=document.getElementById(dislikiput)
+
+
+        if (Auth) {
+            var xhr = new XMLHttpRequest();
+            let formData=new FormData()
+            formData.append("user_id",user_id)
+            formData.append("post_id",Post_id)
+            formData.append("like",like)
+            formData.append("dislike",dislike)
+
+            xhr.open('POST', '/appreciation',true);
+            xhr.onload = function () {
+                var response = JSON.parse(xhr.responseText);
+                if (xhr.status === 200) {
+                    alertmessage="appreciation enregistrer"
+
+                    likebtn.innerHTML=response.Likes
+                    dislikebtn.innerHTML=response.Dislike
+                }else{
+                    alertmessage.innerHTML=response.error
+                    ModalAlert()
+                }
+            };
+            xhr.send(formData);
+        } else {
+            ModalAlert()
+        }
+        console.log()
+    }
+    function ModalAlert(){
+        let alertModal=document.getElementById("alert")
+        alertModal.style.display="flex"
+            setTimeout(() => {
+                alertModal.style.display="none"
+            }, 5000)
+    }
+</script>
 <footer>
     <div class="footer">
         <div class="logo">

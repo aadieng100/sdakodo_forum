@@ -19,3 +19,4 @@ modal_close.addEventListener("click", () => {
 //         modal_form.style.display = "none"
 //     }
 // })
+

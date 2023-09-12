@@ -1,188 +1,458 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/static/css/style.css">
-    <title>Login</title>
-</head>
-<body>
+{{template "layout" .}}
+{{ define "content"}}
+<style>
     
-    <header>
-        <div class="main-header">
-            <div class="logo" >
-                <a href="/">     
-                    <img src="/static/img/LOGO.png"  alt="bg-image">
-                </a>
-            </div>
-         
-            <div class="links">
-                 {{ if .IsAuth}}
-                    <a href="/logout" class="logout">Logout</a>
-                {{ else}}
-                    <a href="/register" class="sbcr">Register</a>
-                    <a href="/login" class="join">Join us</a>
-                {{end}}
-            </div>
-        </div>
-    </header>
+.sec-center {
+  position: relative;
+  max-width: 100%;
+  text-align: center;
+  /* z-index: ; */
+}
+.sec-center>[type="checkbox"]:checked,
+.sec-center>[type="checkbox"]:not(:checked){
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+.dark-light:checked ~ .light-back{
+  opacity: 1;
+}
+.dropdown:checked + label,
+.dropdown:not(:checked) + label{
+  position: relative;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 2;
+  height: 50px;
+  transition: all 200ms linear;
+  border-radius: 4px;
+  width: 220px;
+  letter-spacing: 1px;
+  display: -webkit-inline-flex;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-align-items: center;
+  -moz-align-items: center;
+  -ms-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  -moz-justify-content: center;
+  -ms-justify-content: center;
+  justify-content: center;
+  -ms-flex-pack: center;
+  text-align: center;
+  border: none;
+  background-color:  #374151;
+  cursor: pointer;
+  color: #ffffff;
+  box-shadow: 0 12px 35px 0 rgba(255,235,167,.15);
+}
+.dark-light:checked ~ .sec-center .for-dropdown{
+  background-color: gba(255, 255, 255, 0.04);
+  color:  #ffffff;;
+  box-shadow: 0 12px 35px 0 rgba(16,39,112,.25);
+}
+.dropdown:checked + label:before,
+.dropdown:not(:checked) + label:before{
+  position: fixed;
+  top: 0;
+  left: 0;
+  content: '';
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  cursor: auto;
+  pointer-events: none;
+}
+.dropdown:checked + label:before{
+  pointer-events: auto;
+}
+.dropdown:not(:checked) + label .uil {
+  font-size: 24px;
+  margin-left: 10px;
+  transition: transform 200ms linear;
+}
+.dropdown:checked + label .uil {
+  transform: rotate(180deg);
+  font-size: 24px;
+  margin-left: 10px;
+  transition: transform 200ms linear;
+}
+.section-dropdown {
+  position: absolute;
+  padding: 5px;
+  background-color: #111;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  border-radius: 4px;
+  display: block;
+  box-shadow: 0 14px 35px 0 rgba(9,9,12,0.4);
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: all 200ms linear;
+}
+.dark-light:checked ~ .sec-center .section-dropdown {
+  background-color:  #002EA3;;
+  box-shadow: 0 14px 35px 0 rgba(9,9,12,0.15);
+}
+.dropdown:checked ~ .section-dropdown{
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.section-dropdown:before {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  content: '';
+  display: block;
+  z-index: 1;
+}
+.section-dropdown:after {
+  position: absolute;
+  top: -7px;
+  left: 30px;
+  width: 0; 
+  height: 0; 
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent; 
+  border-bottom: 8px solid #111;
+  content: '';
+  display: block;
+  z-index: 2;
+  transition: all 200ms linear;
+}
+.dark-light:checked ~ .sec-center .section-dropdown:after {
+  border-bottom: 8px solid #fff;
+}
+
+a {
+  position: relative;
+  color: #fff;
+  transition: all 200ms linear;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  border-radius: 2px;
+  padding: 5px 0;
+  padding-left: 20px;
+  padding-right: 15px;
+  margin: 2px 0;
+  text-align: left;
+  text-decoration: none;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-align-items: center;
+  -moz-align-items: center;
+  -ms-align-items: center;
+  align-items: center;
+  justify-content: space-between;
+    -ms-flex-pack: distribute;
+}
+.dark-light:checked ~ .sec-center .section-dropdown a {
+  color: #102770;
+}
+
+.dark-light:checked ~ .sec-center .section-dropdown a:hover {
+  color:  #002EA3;;
+  background-color: #102770;
+}
+a .uil {
+  font-size: 22px;
+}
+.dropdown-sub:checked + label,
+.dropdown-sub:not(:checked) + label{
+  position: relative;
+  color: #fff;
+  transition: all 200ms linear;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  border-radius: 2px;
+  padding: 5px 0;
+  padding-left: 20px;
+  padding-right: 15px;
+  text-align: left;
+  text-decoration: none;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-align-items: center;
+  -moz-align-items: center;
+  -ms-align-items: center;
+  align-items: center;
+  justify-content: space-between;
+    -ms-flex-pack: distribute;
+    cursor: pointer;
+}
+.dropdown-sub:checked + label .uil,
+.dropdown-sub:not(:checked) + label .uil{
+  font-size: 22px;
+}
+.dropdown-sub:not(:checked) + label .uil {
+  transition: transform 200ms linear;
+}
+.dropdown-sub:checked + label .uil {
+  transform: rotate(135deg);
+  transition: transform 200ms linear;
+}
+.dropdown-sub:checked + label:hover,
+.dropdown-sub:not(:checked) + label:hover{
+  color: #102770;
+  background-color: #ffeba7;
+}
+.dark-light:checked ~ .sec-center .section-dropdown .for-dropdown-sub{
+  color: #102770;
+}
+.dark-light:checked ~ .sec-center .section-dropdown .for-dropdown-sub:hover{
+  color:  #002EA3;
+  background-color: #102770;
+}
+
+.section-dropdown-sub {
+  position: relative;
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  opacity: 0;
+  max-height: 0;
+  padding-left: 10px;
+  padding-right: 3px;
+  overflow: hidden;
+  transition: all 200ms linear;
+}
+.dropdown-sub:checked ~ .section-dropdown-sub{
+  pointer-events: auto;
+  opacity: 1;
+  max-height: 999px;
+}
+.section-dropdown-sub a {
+  font-size: 14px;
+}
+.section-dropdown-sub a .uil {
+  font-size: 20px;
+}
+
+fieldset {
+    border: none;
+}
+fieldset > label {
+    display: inline-block;
+    width: 100px;
+    font-weight: bold;
+    vertical-align: top;
+    font-size: 1rem;
+    line-height: 28px;
+}
+fieldset > label::after {
+    content: ":";
+}
+select,
+details {
+    display: inline-block;
+    width: 250px;
+    background-color: #374151;
+    cursor: pointer;
+    color: #fff;
+}
+select,
+summary {
+    border: 1px solid var(--lt-gray);
+    border-collapse: collapse;
+    border-radius: 4px;
+    padding: 4px;
+    width: 250px;
+    background-color: #374151;;
+    cursor: pointer;
+    color: #fff;
+}
+details[open] > summary::marker {
+    color: var(--blue);
+}
+select:focus,
+summary:focus,
+summary:active {
+    box-shadow: 0 0 5px 1px var(--blue);
+}
+
+ul {
+    list-style: none;
+    margin: 0px;
+    padding: 0px;
+    margin-top: 2px;
+    border: 1px solid var(--dk-gray);
+    box-shadow: 0 0 5px 1px var(--lt-gray);
+}
+li {
+    margin: 0px;
+    padding: 0px;
+}
+li > label {
+    cursor: pointer;
+    display: inline-block;
+    width: 100%;
+}
+li > label:hover,
+li > label:has(input:checked) {
+    background-color: var(--dk-gray);
+    color: white;
+}
+</style>
     <main class="main-home">
         {{ if .IsAuth}}
-            <section class="sc-user-info">
-                <div class="profil">
-                    <a href="/user">
-                        <div class="profil-photo"> <img src="//ui-avatars.com/api/?name={{.User.Username}}&size=100&rounded=true&color=fff&background=random" alt=""></div>
-                    </a>
-                    <p class="user-name">{{.User.FirthName}} {{.User.LastName}}</p>
-                    <div class="dcn-btn">
-                        <a href="/logout">Disconnet </a href="">
-                    </div>
+        <section class="sc-user-info">
+            <div class="profil">
+                <a href="/user">
+                    <div class="profil-photo"> <img
+                            src="//ui-avatars.com/api/?name={{.User.FirthName}} {{.User.LastName}}&size=100&rounded=true&color=fff&background=random"
+                            alt=""></div>
+                </a>
+                <p class="user-name">{{.User.FirthName}} {{.User.LastName}}</p>
+                <div class="dcn-btn">
+                    <a href="/logout">Disconnet </a href="">
                 </div>
+            </div>
+            <div class="user-ac">
+                <div id="show-modal" style="cursor:pointer;">New Post</div>
                 <div class="user-ac">
-                    <div id="show-modal" style="cursor:pointer;">New Post</div>
-                    <div>Liked post</div>
-                    <div>Navigation history</div>
+                    <div><a href="/created">Created posts</a></div>
+                    <div><a href="/liked">Liked posts</a></div>
                 </div>
-            </section>
+            </div>
+        </section>
         {{ end}}
         <section class="sc-post">
             <div class="filter">
-                <div class="filter-btn">
-                    <div><img class="icone" src="/static/img/icones/clock.svg" alt=""></div>
-                    <div>Created</div>
-                </div>
-                <div class="filter-btn">
-                    <div><img class="icone" src="/static/img/icones/arrow-up-right.svg" alt=""></div>
-                    <div>Most liked</div>
-                </div>
-                <div class="filter-btn">
-                    <div><img class="icone" src="/static/img/icones/check-circle.svg" alt=""></div>
-                    <div> Categories</div>
+                <div class="sec-center"> 	
+                    <input class="dropdown" type="checkbox" id="dropdown" name="dropdown"/>
+                    <label class="for-dropdown" for="dropdown">Categories</label>
+                    <div class="section-dropdown"> 
+                        {{ range .Cats }}
+                        <a href="/filter-categorie?categorie={{ .ID }}">{{ .Name }}</a>
+                        {{end}}
+                    </div>
                 </div>
             </div>
             <div class="posts">
+                {{ $IsAuth:= .IsAuth}}
                 {{ range .Datas}}
-                    <div class="post-teaser">
-                        <div class="head">
-                            <div class="ctn">
-                                <div class="img">
-                                    <img src="//ui-avatars.com/api/?name={{.OneUser.Username}}&size=90&rounded=true&color=fff&background=random" alt="">
-                                </div>
-                                <div class="nm-tm">
-                                    <p>{{.OneUser.Username}}</p>
-                                    <p class="cm-time">{{ .OnePost.Date.Format "2006 Jan 02"}} ago</p>
-                                </div>
+                <div class="post-teaser">
+                    <div class="head">
+                        <div class="ctn">
+                            <div class="img">
+                                <img src="//ui-avatars.com/api/?name={{.Poster.Username}}&size=90&rounded=true&color=fff&background=random"
+                                    alt="">
                             </div>
-                            <div class="feather">
-                                <img src="/static/img/icones/feather_more-vertical.svg" alt="">
+                            <div class="nm-tm">
+                                <p>{{.Poster.Username}}</p>
+                                <p class="cm-time">{{ .OnePost.Date.Format "01-02 15:04:05"}} ago</p>
                             </div>
                         </div>
-                        <div class="text-area">
-                            <a href="/post/{{.OnePost.ID}}" class="cmt-title">
-                                {{ if gt (len .OnePost.Title) 50}}
-                                {{slice .OnePost.Title 0 47}}...
-                                {{else}}
-                                    {{ .OnePost.Title }}
-                                {{end}}
-                            </a>
-                            <p class="cmt">
-                                {{ if gt (len .OnePost.Content) 300}}
-                                    {{slice .OnePost.Content 0 297}}...
-                                {{else}}
-                                    {{ .OnePost.Content }}
-                                {{end}}
-                            </p>
-                        </div>
-                        <div class="submenu">
-                            <div class="sb-tags">
-                                <div class="sb-tags-l like">
-                                    <div><img src="/static/img/icones/Heart.svg" alt=""></div>
-                                    <div>{{.Nbrlike}}</div>
-                                </div>
-                                <div class="sb-tags-l">
-                                    <div><img src="" alt="">{{.NbrDislike}}</div>
-                                    <div>Dislike</div>
-                                </div>
-                                <div class="sb-tags-l">
-                                    <div><img src="/static/img/icones/Chat.svg" alt=""></div>
-                                    <div>Comment</div>
-                                </div>
-                            </div>
-                            <div class="activity">
-                                <div><img src="/static/img/icones/message-square.svg" alt=""></div>
-                                <div>{{.NbrComments}}</div>
-                            </div>
+                        <div class="feather">
+                            <img src="/static/img/icones/feather_more-vertical.svg" alt="">
                         </div>
                     </div>
+                    <div class="text-area">
+                        <a href="/post/{{.OnePost.ID}}" class="cmt-title">
+                            {{ if gt (len .OnePost.Title) 50}}
+                              {{slice .OnePost.Title 0 47}}...
+                            {{else}}
+                              {{ .OnePost.Title }}
+                            {{end}}
+                        </a>
+                        <p class="cmt">
+                            {{ if gt (len .OnePost.Content) 300}}
+                              {{slice .OnePost.Content 0 297}}...
+                            {{else}}
+                              {{ .OnePost.Content }}
+                            {{end}}
+                        </p>
+                    </div>
+                    <div class="submenu">
+                        <div class="sb-tags">
+                          <div class="sb-tags-l like" onclick="Appreciation({{.OnePost.ID}},1,0) ">
+                              <div><img src="/static/img/icones/Heart.svg" alt=""></div>
+                              <div id="like{{.OnePost.ID}}">{{.Nbrlike}}</div>
+                          </div>
+                          <div class="sb-tags-l" onclick="Appreciation({{.OnePost.ID}},0,1) ">
+                              <div id="dislike{{.OnePost.ID}}">{{.NbrDislike}}</div>
+                              <div>💔</div>
+                          </div>
+                        </div>
+                        <div class="activity">
+                            <div><img src="/static/img/icones/message-square.svg" alt=""></div>
+                            <div>{{.NbrComments}}</div>
+                        </div>
+                    </div>
+                </div>
                 {{end}}
             </div>
             <div class="pagination">
                 {{$active := .Pagin.CurrentPage}}
                 {{range $id := .Pagin.Iterate .Pagin.LastPage}}
-                    {{if eq $id $active}}
-                        <a href="/?page={{$id}}" class="page active">{{$id}}</a>
-                    {{else}}
-                        <a href="/?page={{$id}}" class="page">{{$id}}</a>
-                    {{end}}
+                  {{if eq $id $active}}
+                    <a href="?page={{$id}}" class="page active">{{$id}}</a>
+                  {{else}}
+                    <a href="?page={{$id}}" class="page">{{$id}}</a>
+                  {{end}}
                 {{end}}
             </div>
         </section>
-   
+
     </main>
-</body>
-<footer>
-    <div class="footer">
-        <div class="logo">
-            <img src="/static/img/LOGO.png" alt="bg-image">
-        </div>
-        <div class="copyrigth">
-            <span class="footer-title">
-            justice league
-        </span>   
-        All rigth reserved .2023
-        </div>
-    </div>
-</footer>
-{{ if .IsAuth}}
-<div class="modal-main-f" id="modal-f">
-    <div class="modal">
-        <div class="modal-header">
-            <p class="tilte-modal">
-                New Post
-            </p>
-            <a  class="btn-close" id="close_modal" data-modal-hide="defaultModal">
-                <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
-                </svg>
-            </a>
-        </div>
-        <div class="modal-form">
-            <form action="/post" method="post" class="form-modal">
-                <input type="hidden" name="user_id" value="{{.User.Id }}">
-                <div class="input-form-m">
-                    <p>
-                        <label for="title-form">Title</label>
-                    </p>
-                    <input type="text" name="title" placeholder="title" id="title-form">
-                </div>
-                <div class="box" style="width:200px;">
-                    <select name="cat">
-                        {{ range .Cats }}
-                            <option value="{{ .ID }}">{{ .Name }}</option>
-                        {{end}}
-                    </select>
-                  </div>
-                <div class="input-form-m">
-                    <p>
-                        <label for="content-form">Content</label>
-                    </p>
-                    <textarea name="content" id="content-form" cols="30" rows="10"></textarea>
-                </div>
-                <button class="post-submit" type="submit">Post</button>
-            </form>
+    {{ if .IsAuth}}
+    <div class="modal-main-f" id="modal-f">
+        <div class="modal">
+            <div class="modal-header">
+                <p class="tilte-modal">
+                    New Post
+                </p>
+                <a class="btn-close" id="close_modal" data-modal-hide="defaultModal">
+                    <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 14 14">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                    </svg>
+                </a>
+            </div>
+            <div class="modal-form">
+                <form action="/post" method="post" class="form-modal">
+                    <input type="hidden" name="user_id" value="{{.User.Id }}">
+                    <div class="input-form-m">
+                        <p>
+                            <label for="title-form">Title</label>
+                        </p>
+                        <input type="text" name="title" placeholder="title" id="title-form">
+                    </div>
+                    <div class="box" style="width:200px;">
+                      <details>
+                          <summary>Categories</summary>
+                          <ul>
+                              <li>
+                                {{ range .Cats }}
+                                <label><input type="checkbox" name="cat" value="{{ .ID }}" />{{ .Name }}</label>
+                                {{end}}
+                              </li>
+                          </ul>
+                      </details>
+                    </div>
+                    <div class="input-form-m">
+                        <p>
+                            <label for="content-form">Content</label>
+                        </p>
+                        <textarea name="content" id="content-form" cols="30" rows="10"></textarea>
+                    </div>
+                    <button class="post-submit" type="submit">Post</button>
+                </form>
+            </div>
         </div>
     </div>
-</div>
+    {{end}}
+
 {{end}}
-<script src="/static/js/script.js"></script>
-</html>

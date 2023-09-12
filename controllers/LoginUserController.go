@@ -14,20 +14,14 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
-var ErrorLog string
 
 
-var u1 = uuid.Must(uuid.NewV4())
-
+var Datas=UserData{}
 func LoginUser(w http.ResponseWriter, r *http.Request) {
-	// fmt.Println(u1)
-	// password, _ := bcrypt.GenerateFromPassword([]byte("alpapie"), 5)
-	// fmt.Println(string(password))
-	// fmt.Println(bcrypt.Cost(password))
-	// fmt.Println(bcrypt.CompareHashAndPassword(password, []byte("alpapie")))
-
+	var u1 = uuid.Must(uuid.NewV4())
+	Datas.IsAuth=false
 	if strings.ToLower(r.Method) == "get" {
-		err := helper.RenderTemplateWithLoyout(w, "pages/login", ErrorLog)
+		err := helper.RenderTemplateWithLoyout(w, "pages/login", Datas)
 		if err != nil {
 			helper.ErrorPage(w, 404)
 			fmt.Println(err)
@@ -54,11 +48,12 @@ func LoginUser(w http.ResponseWriter, r *http.Request) {
 		ispassword := bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(password))
 		
 		if ispassword != nil {
-			ErrorLog = "Email ou mot passe incorrect"
+			Datas.ErrorLog = "Email ou mot passe incorrect"
+			time.Sleep(2 * time.Second)
 			http.Redirect(w, r, "/login", 302)
 			return
 		} else {
-			sssid:=u1.String()
+			sssid:=u1.String()+"-"+user.Email
 			cookie := http.Cookie{
 				Name:     "sessionid",
 				Value:    sssid,
@@ -73,10 +68,11 @@ func LoginUser(w http.ResponseWriter, r *http.Request) {
 
 			errss:=helper.SessionAddOrUpdate(DB,sssid,user.Email)
 			if errss != nil {
+				fmt.Println(errss)
 				helper.ErrorPage(w, 500)
 				return
 			}
-
+			Datas.ErrorLog =""
 			http.Redirect(w, r, "/", 302)
 			return
 		}

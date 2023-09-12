@@ -1,0 +1,4 @@
+SELECT c.id,c.content,u.username,c.date,(SELECT count(id)  FROM "Appreciation" a  WHERE a."Com_id"=c.id AND like =1 ) like,
+(SELECT count(id)  FROM "Appreciation" a  WHERE a."Com_id"=c.id AND dislike =1 ) dislike,
+FROM "Comment" c 
+INNER JOIN "User" u on c."Use_id"=u.id

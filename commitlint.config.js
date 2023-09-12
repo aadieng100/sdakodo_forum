@@ -3,7 +3,7 @@ module.exports = {
     rules: {
         'body-case': [2, 'always', 'sentence-case'],
         'body-max-line-length': [1, 'always', 72],
-        'header-max-length': [1, 'always', 52],
+        'header-max-length': [1, 'always', 75],
         'type-enum': [2, 'always', [
             'build',
             'change',
@@ -19,7 +19,8 @@ module.exports = {
             'revert',
             'security',
             'style',
-            'test'
+            'test',
+            ''
         ]]
     }
 }

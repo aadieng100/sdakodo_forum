@@ -20,9 +20,11 @@ func RegisterUser(w http.ResponseWriter, r *http.Request) {
 	Data := struct {
 		Error string
 		User  models.User
+		IsAuth bool
 	}{
 		Error: Error,
 		User:  user,
+		IsAuth: false,
 	}
 	if strings.ToLower(r.Method) == "get" {
 		// fmt.Println("Acces Register")

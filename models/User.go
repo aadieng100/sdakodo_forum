@@ -30,13 +30,13 @@ func (us *User) InsertData(db *sql.DB, data ...string) error {
 }
 
 func (UserOne *User) GetOneUser(db *sql.DB, email string) error {
-	req :=`SELECT * from `+Table+` Where email=?;`
+	req :=`SELECT id,email,lastName,firthName, password,username from `+Table+` Where email=?;`
 	row, err := db.Query(req,email)
 	if err != nil {
 		return err
 	}
 	for row.Next() {
-		row.Scan(&UserOne.Id, &UserOne.Email, &UserOne.FirthName, &UserOne.LastName, &UserOne.Password, &UserOne.Image, &UserOne.Username)
+		row.Scan(&UserOne.Id, &UserOne.Email, &UserOne.FirthName, &UserOne.LastName, &UserOne.Password, &UserOne.Username)
 	}
 	errr := row.Err()
 	return errr

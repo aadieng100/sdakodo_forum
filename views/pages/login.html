@@ -14,7 +14,7 @@
                     <div class="title-form">
                         <p class="title-form">Connexion</p>
                     </div>
-                    <p class="error-message"> {{ . }}</p>
+                    <p class="error-message"> {{ .ErrorLog }}</p>
                     <form class="connection-form" action="/login" method="post">
                        <div class="input-form">
                            <input type="text" name="email" placeholder="username or email" id="">
