@@ -5,7 +5,7 @@
 
 
 ## Description
-This collaborative project, led by the authors sdakodo, alogou, mamoudye, and frdiouf, aims to create a web forum that facilitates communication between users, allows the association of categories with posts, enables liking and disliking of posts and comments, and provides a filtering mechanism. SQLite is utilized as the database to store user data, posts, comments, and more.
+This collaborative project, aims to create a web forum that facilitates communication between users, allows the association of categories with posts, enables liking and disliking of posts and comments, and provides a filtering mechanism. SQLite is utilized as the database to store user data, posts, comments, and more.
 
 ## Features
 
